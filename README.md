@@ -1,4 +1,4 @@
-# 🎬 Awesome Seedance 3 — Prompts & API Guide
+# 🎬 Awesome Seedance 3.0 — Prompts, API Guide & Spicy Status
 
 > A practical prompt library and API guide for ByteDance Seedance 3. Prompts are creative starting points; API availability, routes, and parameters are still being confirmed.
 
@@ -6,6 +6,15 @@
 [![Integration](https://img.shields.io/badge/API%20integration-in%20progress-6366f1)](https://muapi.ai/seedance-3)
 [![Stars](https://img.shields.io/github/stars/SamurAIGPT/awesome-seedance-3-api-prompts?style=social)](https://github.com/SamurAIGPT/awesome-seedance-3-api-prompts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+## Seedance 3.0 API & Seedance 3.0 Spicy
+
+- **Seedance 3.0 API:** listed as coming soon on [MuAPI](https://muapi.ai/seedance-3). Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
+- **Seedance 3.0 Spicy (uncensored):** "Spicy" is MuAPI's relaxed-moderation tier. No Seedance 3.0 Spicy route has been announced. Relaxed-moderation Seedance works today via [Seedance 2.5 Spicy](https://github.com/Anil-matcha/Seedance-2.5-Spicy-API) and [Seedance 2 Spicy](https://github.com/Anil-matcha/Seedance-2-Spicy-API), and the prompts below carry over.
+
+> ⚠️ **Content policy notice**: "Spicy" means reduced automated content-safety filtering, not an anything-goes endpoint. Output must still comply with MuAPI's and the underlying provider's terms and applicable law. Do not generate content involving minors, non-consensual imagery, or other prohibited material.
+
+<sub>Keywords: Seedance 3.0 API, Seedance 3 API, Seedance 3.0 prompts, Seedance 3.0 Spicy, Seedance 3.0 Spicy API, uncensored Seedance 3.0.</sub>
 
 ## Related Projects
 
