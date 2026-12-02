@@ -3,13 +3,13 @@
 > A practical prompt library and API guide for ByteDance Seedance 3. Prompts are creative starting points; API availability, routes, and parameters are still being confirmed.
 
 [![Seedance 3](https://img.shields.io/badge/Seedance-3-blue)](https://seed.bytedance.com)
-[![Integration](https://img.shields.io/badge/API%20integration-in%20progress-6366f1)](https://muapi.ai/seedance-3)
+[![Integration](https://img.shields.io/badge/API-waitlist-6366f1)](https://muapi.ai/seedance-3)
 [![Stars](https://img.shields.io/github/stars/SamurAIGPT/awesome-seedance-3-api-prompts?style=social)](https://github.com/SamurAIGPT/awesome-seedance-3-api-prompts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Seedance 3.0 API & Seedance 3.0 Spicy
 
-- **Seedance 3.0 API:** listed as coming soon on [MuAPI](https://muapi.ai/seedance-3). Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
+- **Seedance 3.0 API:** MuAPI's public [Seedance 3 page](https://muapi.ai/seedance-3) currently directs users to a waitlist; endpoint details are sent with access. Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
 - **Seedance 3.0 Spicy (uncensored):** "Spicy" is MuAPI's relaxed-moderation tier. No Seedance 3.0 Spicy route has been announced. Relaxed-moderation Seedance works today via [Seedance 2.5 Spicy](https://github.com/Anil-matcha/Seedance-2.5-Spicy-API) and [Seedance 2 Spicy](https://github.com/Anil-matcha/Seedance-2-Spicy-API), and the prompts below carry over.
 
 > ⚠️ **Content policy notice**: "Spicy" means reduced automated content-safety filtering, not an anything-goes endpoint. Output must still comply with MuAPI's and the underlying provider's terms and applicable law. Do not generate content involving minors, non-consensual imagery, or other prohibited material.
@@ -18,7 +18,7 @@
 
 ## Related Projects
 
-- [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) — companion developer project; API integration details are pending.
+- [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) — companion developer project documenting route names and request patterns; see the access caveat below.
 - [awesome-seedance-2.5-api-prompts](https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts) — established Seedance prompt and API guide for the previous generation.
 - [Seedance-2.5-API](https://github.com/SamurAIGPT/Seedance-2.5-API) — Python wrapper for Seedance 2.5.
 - [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API) — Python SDK for Seedance 2.x.
@@ -27,7 +27,7 @@
 
 ## Status
 
-Seedance 3 API access through MuAPI is being prepared. This repository collects prompt patterns and examples that can be adapted when the endpoint is available. It does **not** claim unannounced API features, limits, pricing, or request schemas. Check the [MuAPI Seedance 3 page](https://muapi.ai/seedance-3) and [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) for integration updates.
+**Checked 2026-12-02:** MuAPI's public Seedance 3 page directs users to a waitlist and says endpoint details, request fields, pricing, and limits are sent with access. Seedance 2.5 text-to-video and image-to-video are the live Seedance options while access is pending. The companion [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) README documents route names and a request pattern, but MuAPI's public page does not expose a Seedance 3 schema. This guide preserves those as companion-project details and does not claim they are callable by every account or independently verified.
 
 ## Prompting framework
 
@@ -254,13 +254,37 @@ If the interface supports image or video references, explain what each reference
 
 ## API access and related projects
 
-- [Seedance 3 on MuAPI](https://muapi.ai/seedance-3) — integration status and updates
-- [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) — companion developer project
-- [Seedance 2.5 API prompts](https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts) — existing guide and prompt library
+**Integration status:** the public [MuAPI Seedance 3 page](https://muapi.ai/seedance-3) is waitlist-gated. The route names below come from the companion [Anil-matcha/Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) README; confirm them and their accepted values against the access-specific schema before calling them.
+
+| Workflow | Route documented by the companion repo | Inputs documented there |
+| --- | --- | --- |
+| Text to video | `POST /api/v1/seedance-3-text-to-video` | `prompt`, `resolution`, `duration`, `aspect_ratio` |
+| Image to video | `POST /api/v1/seedance-3-image-to-video` | `prompt`, `image_url`, plus output settings |
+| Reference to video | `POST /api/v1/seedance-3-reference-to-video` | `prompt`, `images_list`, `videos_list`, `audios_list`, plus output settings |
+
+The companion repo documents `x-api-key` authentication and MuAPI's asynchronous pattern: submit a job, keep its `request_id`, then poll `GET /api/v1/predictions/{request_id}/result`. It does not establish public limits or pricing. Check your access-specific model schema for those values.
+
+Example request shape from the companion repo (availability and accepted values depend on your Seedance 3 access):
+
+```bash
+curl -X POST https://api.muapi.ai/api/v1/seedance-3-text-to-video \
+  -H "x-api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "A quiet coastal train passes through morning mist, viewed from a steady wide shot.",
+    "resolution": "1080p",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+Do not infer duration, resolution, reference-count, or audio limits from these prompt examples. Prompts in this repository are creative starting points; API controls belong in request fields only when the current model schema documents them.
+
+Other useful links:
+
+- [Seedance 2.5 API prompts](https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts) — established guide and prompt library
 - [Seedance 2.5 API](https://github.com/SamurAIGPT/Seedance-2.5-API) — available Seedance API example
 - [MuAPI video generation guide](https://muapi.ai/docs/video-generation) — shared asynchronous workflow docs
-
-When Seedance 3 routes become available, add verified request examples, parameter tables, pricing, and playground links with their sources and verification dates.
 
 ## Contributing
 
